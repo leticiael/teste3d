@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>PlayTruco — O Truco Online Mais Autêntico do Brasil</title>
+    <meta
+      name="description"
+      content="Jogue truco online grátis com milhares de jogadores. Partidas rápidas, ranking competitivo e a experiência mais autêntica do truco brasileiro. Entre agora!"
+    />
+    <meta
+      name="keywords"
+      content="truco online, jogar truco, truco grátis, truco brasileiro, jogo de cartas online"
+    />
+    <meta name="author" content="PlayTruco" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://playtruco.com/" />
+    <meta
+      property="og:title"
+      content="PlayTruco — O Truco Online Mais Autêntico do Brasil"
+    />
+    <meta
+      property="og:description"
+      content="Jogue truco online grátis com milhares de jogadores. Partidas rápidas e ranking competitivo."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PlayTruco — Truco Online" />
+    <meta
+      name="twitter:description"
+      content="A experiência mais autêntica do truco brasileiro. Jogue agora!"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preload crítico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader" aria-live="polite" aria-busy="true">
+      <div class="loader__content">
+        <div class="loader__icon">
+          <svg viewBox="0 0 100 100" class="loader__spade" aria-hidden="true">
+            <path
+              d="M50 10 C30 30 10 45 10 65 C10 80 25 90 40 85 C35 95 30 100 30 100 L70 100 C70 100 65 95 60 85 C75 90 90 80 90 65 C90 45 70 30 50 10Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+        <p class="loader__text">Preparando a mesa...</p>
+        <div class="loader__progress">
+          <div class="loader__bar" id="loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <nav class="header__nav container" aria-label="Navegação principal">
+        <a
+          href="/"
+          class="header__logo"
+          aria-label="PlayTruco - Página inicial"
+        >
+          <span class="header__logo-icon" aria-hidden="true">♠</span>
+          <span class="header__logo-text">PlayTruco</span>
+        </a>
+        <ul class="header__menu">
+          <li>
+            <a href="#como-funciona" class="header__link">Como Funciona</a>
+          </li>
+          <li><a href="#recursos" class="header__link">Recursos</a></li>
+          <li><a href="#comunidade" class="header__link">Comunidade</a></li>
+        </ul>
+
+        <!-- Theme Toggle -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Alternar tema claro/escuro"
+          title="Alternar tema"
+        >
+          <svg
+            class="theme-toggle__icon--sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg
+            class="theme-toggle__icon--moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a
+          href="https://playtruco.com"
+          class="btn btn--primary header__cta"
+          target="_blank"
+          rel="noopener"
+        >
+          Jogar Agora
+        </a>
+        <button
+          class="header__mobile-toggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content" role="main">
+      <!-- Hero Section -->
+      <section
+        id="hero"
+        class="section section--hero"
+        aria-labelledby="hero-title"
+      >
+        <div class="container hero__container">
+          <div class="hero__content">
+            <span class="hero__badge">100% Gratuito</span>
+            <h1 id="hero-title" class="hero__title">
+              O truco que você conhece.<br />
+              <span class="text-gradient">Como nunca jogou.</span>
+            </h1>
+            <p class="hero__description">
+              Partidas em tempo real com jogadores de todo o Brasil. Sem
+              download, sem complicação — só a emoção do truco autêntico na
+              palma da sua mão.
+            </p>
+            <div class="hero__actions">
+              <a
+                href="https://playtruco.com"
+                class="btn btn--large btn--primary"
+                target="_blank"
+                rel="noopener"
+              >
+                Começar a Jogar
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 12h14M12 5l7 7-7 7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#como-funciona" class="btn btn--large btn--ghost">
+                Ver como funciona
+              </a>
+            </div>
+            <div class="hero__stats" aria-label="Estatísticas">
+              <div class="hero__stat">
+                <span class="hero__stat-value">24/7</span>
+                <span class="hero__stat-label">Jogadores online</span>
+              </div>
+              <div class="hero__stat">
+                <span class="hero__stat-value">&lt;3s</span>
+                <span class="hero__stat-label">Para encontrar partida</span>
+              </div>
+              <div class="hero__stat">
+                <span class="hero__stat-value">0</span>
+                <span class="hero__stat-label">Downloads necessários</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <!-- 3D scene integrada aqui -->
+          </div>
+        </div>
+        <div class="hero__scroll-indicator" aria-hidden="true">
+          <span>Role para explorar</span>
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 5v14M5 12l7 7 7-7"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Como Funciona Section -->
+      <section
+        id="como-funciona"
+        class="section section--how"
+        aria-labelledby="how-title"
+      >
+        <div class="container">
+          <header class="section__header">
+            <span class="section__badge">Simples assim</span>
+            <h2 id="how-title" class="section__title">
+              Do clique à primeira<br />jogada em segundos
+            </h2>
+            <p class="section__subtitle">
+              Criamos o PlayTruco para ser direto ao ponto. Nada de cadastros
+              intermináveis ou tutoriais chatos.
+            </p>
+          </header>
+
+          <div class="steps">
+            <article class="step" data-step="1">
+              <div class="step__number" aria-hidden="true">01</div>
+              <div class="step__content">
+                <h3 class="step__title">Entre na plataforma</h3>
+                <p class="step__description">
+                  Acesse pelo navegador, no celular ou computador. Funciona em
+                  qualquer dispositivo, sem instalar nada.
+                </p>
+              </div>
+              <div class="step__visual"></div>
+            </article>
+
+            <article class="step" data-step="2">
+              <div class="step__number" aria-hidden="true">02</div>
+              <div class="step__content">
+                <h3 class="step__title">Escolha sua mesa</h3>
+                <p class="step__description">
+                  Partida rápida, sala com amigos ou torneio ranqueado. Você
+                  decide como quer jogar.
+                </p>
+              </div>
+              <div class="step__visual"></div>
+            </article>
+
+            <article class="step" data-step="3">
+              <div class="step__number" aria-hidden="true">03</div>
+              <div class="step__content">
+                <h3 class="step__title">Jogue e suba no ranking</h3>
+                <p class="step__description">
+                  Cada vitória conta. Evolua sua posição, desbloqueie conquistas
+                  e mostre quem manda no truco.
+                </p>
+              </div>
+              <div class="step__visual"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recursos Section -->
+      <section
+        id="recursos"
+        class="section section--features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <header class="section__header">
+            <span class="section__badge">Por que PlayTruco</span>
+            <h2 id="features-title" class="section__title">
+              Feito por quem entende<br />de truco de verdade
+            </h2>
+          </header>
+
+          <div class="features-grid">
+            <article class="feature feature--highlight">
+              <div
+                class="feature__icon feature__icon--golden"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Truco Autêntico</h3>
+              <p class="feature__description">
+                Regras brasileiras tradicionais, do jeito que você aprendeu.
+                Truco paulista, mineiro ou baralho limpo — escolha o seu estilo.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Matchmaking Instantâneo</h3>
+              <p class="feature__description">
+                Algoritmo inteligente que encontra adversários do seu nível em
+                questão de segundos.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Jogue com Amigos</h3>
+              <p class="feature__description">
+                Crie salas privadas e convide quem você quiser. Perfeito para
+                aquele truco de domingo.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Ambiente Seguro</h3>
+              <p class="feature__description">
+                Sistema anti-trapaça e moderação ativa. Jogo limpo garantido
+                para todos.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect
+                    x="2"
+                    y="3"
+                    width="20"
+                    height="14"
+                    rx="2"
+                    ry="2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                  <line
+                    x1="8"
+                    y1="21"
+                    x2="16"
+                    y2="21"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="12"
+                    y1="17"
+                    x2="12"
+                    y2="21"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Multiplataforma</h3>
+              <p class="feature__description">
+                Comece no computador, continue no celular. Sua conta e progresso
+                sincronizados em todo lugar.
+              </p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Notificações</h3>
+              <p class="feature__description">
+                Receba avisos quando seus amigos entrarem online ou quando for
+                sua vez em partidas assíncronas.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comunidade Section -->
+      <section
+        id="comunidade"
+        class="section section--community"
+        aria-labelledby="community-title"
+      >
+        <div class="container">
+          <div class="community__grid">
+            <div class="community__content">
+              <header class="section__header section__header--left">
+                <span class="section__badge">Comunidade ativa</span>
+                <h2 id="community-title" class="section__title">
+                  Mais que um jogo.<br />
+                  <span class="text-accent">Uma comunidade.</span>
+                </h2>
+              </header>
+              <p class="community__text">
+                O PlayTruco reúne jogadores apaixonados de todas as regiões do
+                Brasil. Aqui você encontra desde o iniciante curioso até o
+                veterano que joga desde criança com a família.
+              </p>
+              <p class="community__text">
+                Participe de torneios semanais, acompanhe o ranking nacional e
+                conecte-se com pessoas que compartilham a mesma paixão pelo jogo
+                de cartas mais brasileiro que existe.
+              </p>
+              <ul class="community__list">
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20 6L9 17l-5-5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Torneios semanais gratuitos
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20 6L9 17l-5-5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Ranking nacional atualizado em tempo real
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20 6L9 17l-5-5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Chat integrado para socializar
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20 6L9 17l-5-5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Sistema de conquistas e recompensas
+                </li>
+              </ul>
+            </div>
+            <div class="community__visual" aria-hidden="true">
+              <!-- 3D scene com ranking/cartas -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Final Section -->
+      <section
+        id="cta"
+        class="section section--cta"
+        aria-labelledby="cta-title"
+      >
+        <div class="container">
+          <div class="cta__content">
+            <h2 id="cta-title" class="cta__title">Pronto para o desafio?</h2>
+            <p class="cta__subtitle">
+              Entre agora e descubra por que o PlayTruco é a escolha de quem
+              leva o truco a sério.
+            </p>
+            <div class="cta__actions">
+              <a
+                href="https://playtruco.com"
+                class="btn btn--xlarge btn--primary btn--glow"
+                target="_blank"
+                rel="noopener"
+              >
+                Jogar Agora — É Grátis
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 12h14M12 5l7 7-7 7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+            <p class="cta__note">
+              Sem cadastro obrigatório. Jogue como convidado e crie sua conta
+              quando quiser.
+            </p>
+          </div>
+        </div>
+        <div class="cta__visual" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a href="/" class="footer__logo" aria-label="PlayTruco">
+              <span class="footer__logo-icon" aria-hidden="true">♠</span>
+              <span class="footer__logo-text">PlayTruco</span>
+            </a>
+            <p class="footer__tagline">
+              O truco online mais autêntico do Brasil.
+            </p>
+          </div>
+
+          <nav class="footer__nav" aria-label="Links do rodapé">
+            <div class="footer__col">
+              <h3 class="footer__heading">Produto</h3>
+              <ul>
+                <li><a href="https://playtruco.com">Jogar Agora</a></li>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Comunidade</h3>
+              <ul>
+                <li><a href="#comunidade">Torneios</a></li>
+                <li><a href="#comunidade">Ranking</a></li>
+                <li><a href="#comunidade">Eventos</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__heading">Suporte</h3>
+              <ul>
+                <li><a href="#">Central de Ajuda</a></li>
+                <li><a href="#">Contato</a></li>
+                <li><a href="#">Termos de Uso</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            © 2024 PlayTruco. Todos os direitos reservados.
+          </p>
+          <p class="footer__made">
+            Feito com
+            <span aria-label="amor" class="footer__heart">♥</span> para os
+            amantes do truco
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
